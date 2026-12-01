@@ -2747,6 +2747,21 @@ img,svg{max-width:100%}
 .drawer .dmorelist>*{min-height:0}
 .drawer .dmorelist:not(.open){grid-template-rows:0fr;opacity:0;pointer-events:none}
 .drawer .dmorelist .dmin{overflow:hidden;display:flex;flex-direction:column;gap:2px;padding-top:4px}
+
+/* v9.51d: drawer scrolls, rounder */
+.drawer{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+ top:8px!important;bottom:8px!important;left:8px!important;height:auto!important;max-height:calc(100dvh - 16px);
+ border:0!important;border-radius:30px!important;box-shadow:0 18px 50px rgba(0,0,0,.22),0 2px 0 color-mix(in srgb,var(--line) 60%,transparent);
+ scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--line) 80%,transparent) transparent;transform:translateX(calc(-100% - 20px))}
+.drawer>*{flex-shrink:0}
+.drawer::-webkit-scrollbar{width:6px}.drawer::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--line) 80%,transparent);border-radius:9px}
+.drawer .brand{border-radius:24px!important;border-bottom:0!important;background:color-mix(in srgb,var(--volt) 12%,var(--elev))}
+.drawer a,.drawer .dmorelist a{border-radius:999px!important}
+.drawer a.dstep{border-radius:40px!important}
+.drawer a.dstep[aria-current="page"]{box-shadow:none!important}
+.drawer .dmoretog{border-radius:999px!important}
+.drawer .langbtns button,.drawer [class*="lang"] button{border-radius:999px}
+:root[data-theme="dark"] .drawer{background:#25221E!important;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px #3D3832!important}
 </style>
 </head>
 <body>
@@ -4388,7 +4403,7 @@ var Basics={bind:function(){$('v-basics').addEventListener('click',function(e){v
     var g=e.target.closest&&e.target.closest('[data-bgo]');if(g)Guide.jump(g.dataset.bgo,g.dataset.bto||null)})}};
 
 /* ===== v9.10 feedback ===== */
-var SITE_VER='9.51 (dah-v72)';
+var SITE_VER='9.52 (dah-v73)';
 /* Google Form: paste the form's "get pre-filled link" here, with these exact sample answers:
    type=TYPE  page=PAGE  text=TEXT  contact=CONTACT  device=DEVICE   (leave empty to hide the button) */
 var FB_FORM='';
