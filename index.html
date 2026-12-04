@@ -2801,41 +2801,43 @@ html[data-big] .ptitle .lang-en .tl1,html[data-big] .ptitle .lang-en .tl2{white-
 @media (max-width:520px){html[data-big] .ptitle{font-size:clamp(26px,8.6vw,38px)!important}}
 html[data-big][lang^="en"] .pills.seg .pill{white-space:normal;line-height:1.2}
 
-/* ================= v9.54: push menu (the page slides over, like the Claude app) ================= */
-:root{--dw:min(86vw,340px);--navbg:color-mix(in srgb,var(--bg) 90%,#6b5a46);--np:0;--nx:0px;--zm:1;--nease:cubic-bezier(.32,.72,0,1)}
+/* ================= v9.56: push menu — only transform/opacity animate (GPU), no page-wide style changes ================= */
+:root{--dw:min(86vw,340px);--navbg:color-mix(in srgb,var(--bg) 90%,#6b5a46);--nease:cubic-bezier(.32,.72,0,1)}
 :root[data-theme="dark"]{--navbg:color-mix(in srgb,var(--bg) 72%,#000)}
 html #drawer{top:0!important;bottom:0!important;left:0!important;height:100%!important;max-height:none!important;width:var(--dw)!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--navbg)!important;
- padding-top:calc(14px + env(safe-area-inset-top,0px))!important;transform:translate3d(-100%,0,0)!important;visibility:hidden!important;transition:none!important}
-html.navpush #drawer{visibility:visible!important;transform:translate3d(calc((var(--np) - 1) * 30%),0,0)!important}
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--navbg)!important;overflow-x:hidden!important;
+ padding-top:calc(14px + env(safe-area-inset-top,0px))!important;transform:translate3d(-100%,0,0)!important;visibility:hidden!important;transition:none!important;z-index:19!important}
+html.navpush #drawer{visibility:visible!important}
+#drawer[data-v56] a,#drawer[data-v56]>*{animation:none!important}
 html.navpush{overflow:hidden!important}
-html.navpush body>:is(.appbar,.banner,.toast,#rPill,.scrim){transform:translate3d(var(--nx),0,0)!important;will-change:transform}
-html.navpush body>main#main{transform:translate3d(calc(var(--nx) / var(--zm)),0,0)!important}
+html.navpush :is(#drawer,#dscrim,#main,body>.appbar,body>.banner,body>.toast,body>#rPill,body>.scrim),#drawer[data-v56]>*{will-change:transform}
 html #dscrim{display:none!important}
-html.navpush #dscrim{display:block!important;visibility:visible!important;opacity:1!important;z-index:18!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(20,16,12,calc(var(--np) * .08))!important;
- transform:translate3d(var(--nx),0,0)!important;border-radius:calc(var(--np) * 28px);
- box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent),0 0 0 200vmax var(--navbg);touch-action:none;-webkit-tap-highlight-color:transparent}
-:root[data-theme="dark"].navpush #dscrim{background:rgba(0,0,0,calc(var(--np) * .18))!important}
-html.navpush #dscrim::before{content:"";position:absolute;left:6px;top:24%;width:4px;height:42px;border-radius:4px;background:var(--line);opacity:var(--np)}
-html.navpush #drawer{z-index:19!important}
-html.navpush #drawer{clip-path:inset(0 calc((1 - var(--np)) * 70%) 0 0)}
-html.navanim #drawer{transition:transform .44s var(--nease),clip-path .44s var(--nease)!important}
-html.navanim body>:is(.appbar,main,.banner,.toast,#rPill,.scrim),html.navanim #dscrim{transition:transform .44s var(--nease),opacity .44s var(--nease),border-radius .44s var(--nease),background-color .44s var(--nease)!important}
-
+html.navpush #dscrim{display:block!important;visibility:visible!important;opacity:1!important;z-index:18!important;background:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;touch-action:none;-webkit-tap-highlight-color:transparent}
+#dscrim .v56t{position:absolute;inset:0;border-radius:28px;background:rgba(20,16,12,.08);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent);opacity:0;will-change:opacity}
+:root[data-theme="dark"] #dscrim .v56t{background:rgba(0,0,0,.2)}
+#dscrim .v56t::before{content:"";position:absolute;left:6px;top:24%;width:4px;height:42px;border-radius:4px;background:var(--line)}
+#dscrim .v56c{position:absolute;left:0;width:28px;height:28px}
+#dscrim .v56c.t{top:0;background:radial-gradient(circle at 100% 100%,transparent 27.4px,var(--navbg) 28px)}
+#dscrim .v56c.b{bottom:0;background:radial-gradient(circle at 100% 0,transparent 27.4px,var(--navbg) 28px)}
+html.navanim :is(#drawer,#dscrim,#main,body>.appbar,body>.banner,body>.toast,body>#rPill,body>.scrim),#drawer[data-v56="a"]>*{transition:transform .44s var(--nease)!important}
+html.navanim #dscrim .v56t{transition:opacity .44s var(--nease)}
 /* ================= v9.55: detail pass — home layout + small motion ================= */
 /* hero: the illustration sits on a hand-drawn sun instead of floating on blank paper */
 .hhero .v55sun{fill:color-mix(in srgb,var(--volt) 34%,transparent)}
-.hhero .v55ring{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;opacity:.45;transform-origin:165px 122px;animation:v55spin 60s linear infinite}
+.hhero .v55ring{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;opacity:.45}
 @keyframes v55spin{to{transform:rotate(360deg)}}
 :root[data-theme="dark"] .hhero .v55sun{fill:color-mix(in srgb,var(--volt) 14%,transparent)}
 :root[data-theme="dark"] .hhero .v55ring{stroke:#CDBFA8}
 /* four-step route: the dashed line is a coloured current that flows ① → ④ */
 .route .mline::before{border-top:0!important;height:3px;border-radius:3px;
   background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4));
-  -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);
-  -webkit-mask-size:32px 100%;mask-size:32px 100%;animation:v55flow 1.6s linear infinite;opacity:.8}
-@keyframes v55flow{to{-webkit-mask-position:32px 0;mask-position:32px 0}}
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);opacity:.8}
+.route .mline{container-type:inline-size}
+.route .mline::after{content:"";position:absolute;left:12%;width:11px;top:30px;height:11px;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,var(--volt) 0 3.6px,var(--ink) 3.8px 5px,transparent 5.4px) no-repeat;will-change:transform,opacity;animation:v56spark 4.2s cubic-bezier(.45,0,.55,1) infinite}
+@media (min-width:900px){.route .mline::after{top:33px}}
+@keyframes v56spark{0%{transform:translateX(0);opacity:0}8%{opacity:1}62%{transform:translateX(calc(76cqw - 11px));opacity:1}70%,100%{transform:translateX(calc(76cqw - 11px));opacity:0}}
 .route .mline button>span{font-size:13px!important;font-weight:800}
 .route .mline button .mic{transition:transform .25s var(--spring,cubic-bezier(.3,1.5,.5,1))}
 .route .mline button:active .mic{transform:scale(.9) rotate(-4deg)}
@@ -2859,11 +2861,11 @@ html.navanim body>:is(.appbar,main,.banner,.toast,#rPill,.scrim),html.navanim #d
 .ibox .meter .odo{position:relative;border-radius:10px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 0 0 3px #CFC5B3;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px),#26221E!important;text-shadow:0 0 10px color-mix(in srgb,var(--volt) 55%,transparent)}
 .ibox .meter .odo .u{color:#BDB39F}
-.ibox .meter .odo.v55tick{animation:v55lcd .35s ease-out}
-@keyframes v55lcd{0%{filter:brightness(1.5)}100%{filter:none}}
+.ibox .meter .odo.v55tick::after{content:"";position:absolute;inset:0;border-radius:inherit;background:color-mix(in srgb,var(--volt) 22%,transparent);pointer-events:none;animation:v56lcd .35s ease-out forwards}
+@keyframes v56lcd{from{opacity:1}to{opacity:0}}
 #disc{transform:none!important;width:132px!important;height:16px!important;border-radius:8px!important;margin:14px auto 6px!important;overflow:hidden;position:relative;
   background:linear-gradient(#BFB4A2,#F4EFE6 45%,#D9D0C0 60%,#A99E8B)!important;box-shadow:inset 0 0 0 1.5px var(--ink),0 1px 0 #fff}
-#disc::after{content:""!important;position:absolute!important;inset:2px auto 2px 0!important;width:14px!important;border-radius:3px!important;
+#disc::after{will-change:transform;content:""!important;position:absolute!important;inset:2px auto 2px 0!important;width:14px!important;border-radius:3px!important;
   background:linear-gradient(90deg,transparent,var(--hot,#C8504A) 30% 70%,transparent)!important;animation:v55disc var(--dspd,2.4s) linear infinite}
 @keyframes v55disc{from{transform:translateX(-18px)}to{transform:translateX(136px)}}
 .ibox .meter{display:flex!important;flex-direction:column;align-items:center}.ibox .meter>*{align-self:stretch}.ibox .meter #disc{align-self:center;order:2}.ibox .meter .sub{order:4}
@@ -2900,13 +2902,14 @@ html.navanim body>:is(.appbar,main,.banner,.toast,#rPill,.scrim),html.navanim #d
 #mres .ezmon svg{width:42px!important;height:42px!important;transition:transform .3s}
 #mres .ezmon b{white-space:nowrap;font-size:17px!important}
 #mres .ezmon:active svg{transform:rotate(-8deg) scale(1.08)}
-#mres .ezbar i{transition:width .55s cubic-bezier(.3,1.2,.5,1)!important}
+#mres .ezbar i{transition:none!important;transform-origin:left center}
 /* ① electricity-price staircase grows step by step when it comes into view */
 #stairs.v55wait .st{transform:scaleY(.04);transform-origin:bottom}
 #stairs.v55go .st{transform-origin:bottom;animation:v55grow .55s cubic-bezier(.3,1.3,.5,1) both}
 #stairs.v55go .st:nth-child(2){animation-delay:.07s}#stairs.v55go .st:nth-child(3){animation-delay:.14s}#stairs.v55go .st:nth-child(4){animation-delay:.21s}#stairs.v55go .st:nth-child(5){animation-delay:.28s}#stairs.v55go .st:nth-child(6){animation-delay:.35s}
 @keyframes v55grow{from{transform:scaleY(.04)}to{transform:none}}
 /* chapter stickers wiggle when tapped */
+.v56off,.v56off *,.v56off::before,.v56off::after,.v56off *::before,.v56off *::after{animation-play-state:paused!important}
 .chh .qstick svg{transition:transform .2s}
 .chh .qstick.v55wig svg{animation:v55wig .6s ease-in-out}
 @keyframes v55wig{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.1)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}}
@@ -4551,7 +4554,7 @@ var Basics={bind:function(){$('v-basics').addEventListener('click',function(e){v
     var g=e.target.closest&&e.target.closest('[data-bgo]');if(g)Guide.jump(g.dataset.bgo,g.dataset.bto||null)})}};
 
 /* ===== v9.10 feedback ===== */
-var SITE_VER='9.55 (dah-v76)';
+var SITE_VER='9.56 (dah-v77)';
 /* Google Form: paste the form's "get pre-filled link" here, with these exact sample answers:
    type=TYPE  page=PAGE  text=TEXT  contact=CONTACT  device=DEVICE   (leave empty to hide the button) */
 var FB_FORM='';
@@ -5845,7 +5848,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===
     var dr=document.getElementById('drawer'),busy=(dr&&dr.classList.contains('open'))||document.querySelector('.potpop:not([hidden]),.bigpop:not([hidden]),.langpop:not([hidden]),.sheet.open');var hd=document.querySelector('.appbar');if(hd)pill.style.top=Math.round(hd.getBoundingClientRect().bottom+8)+'px';pill.hidden=!(onHome&&inBill&&!inRes&&t&&window.innerWidth<900&&!busy)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.id==='s-bill')inBill=e.isIntersecting;else inRes=e.isIntersecting});sync()},{threshold:0,rootMargin:'0px 0px -55% 0px'});
   var b=document.getElementById('s-bill'),r=document.getElementById('s-result');if(b)io.observe(b);if(r)io.observe(r);
-  new MutationObserver(sync).observe(document.getElementById('mres'),{childList:true,subtree:true,characterData:true});
+  var v56q=0;new MutationObserver(function(){clearTimeout(v56q);v56q=setTimeout(sync,140)}).observe(document.getElementById('mres'),{childList:true,subtree:true,characterData:true});
   window.addEventListener('hashchange',function(){setTimeout(sync,80)});window.addEventListener('resize',sync);
   var dr0=document.getElementById('drawer');if(dr0)new MutationObserver(sync).observe(dr0,{attributes:true,attributeFilter:['class']});['potPop','bigPop','langPop'].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['hidden']})});
   pill.addEventListener('click',function(){try{r.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){r.scrollIntoView()}});
@@ -5885,30 +5888,36 @@ function set(o){l.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'t
 function sync(){var h=(location.hash||'').slice(1).split('/')[0];set(!!(h&&w.querySelector('a[href="#'+h+'"]')));lbl()}
 t.addEventListener('click',function(){set(!l.classList.contains('open'))});
 addEventListener('hashchange',sync);sync();setTimeout(lbl,800)})();</script><script>
-/* v9.54: push menu — the drawer and the page move together; swipe to open (left edge) or close */
+/* v9.56: push menu — inline transforms on a few elements only; the browser animates them on the GPU */
 (function(){var d=document.getElementById('drawer'),sc=document.getElementById('dscrim'),mb=document.getElementById('menuBtn'),R=document.documentElement,main=document.getElementById('main');
 if(!d||!sc||!mb||!main)return;
-var np=0,W=300,timer=0,dragging=false;
+var tint=document.createElement('i');tint.className='v56t';sc.appendChild(tint);['t','b'].forEach(function(k){var c=document.createElement('i');c.className='v56c '+k;sc.appendChild(c)});
+var np=0,W=300,zm=1,zd=1,timer=0,dragging=false,kids=[],others=[];
 function isOpen(){return d.classList.contains('open')}
-function measure(){R.classList.remove('navanim');var w=d.getBoundingClientRect().width;W=w>40?w:Math.min(innerWidth*.86,340);if(!R.classList.contains('navpush')){var a=main.getBoundingClientRect().left;main.style.transform='translate3d(100px,0,0)';var z=(main.getBoundingClientRect().left-a)/100;main.style.transform='';R.style.setProperty('--zm',z>.5&&z<3?z.toFixed(4):1)}}
-function set(p){np=Math.max(0,Math.min(1,p));R.style.setProperty('--np',np.toFixed(4));R.style.setProperty('--nx',(np*W).toFixed(1)+'px')}
-function begin(){clearTimeout(timer);if(!R.classList.contains('navpush')){measure();set(0);R.classList.add('navpush');measure();set(0);void d.offsetWidth}}
-function end(){if(isOpen()||dragging||np>0)return;R.classList.remove('navpush','navanim');R.style.removeProperty('--nx');R.style.removeProperty('--np')}
-function go(p){begin();R.classList.add('navanim');void d.offsetWidth;set(p);clearTimeout(timer);if(p===0)timer=setTimeout(end,480)}
+function zoomOf(e){var cz=parseFloat(getComputedStyle(e).zoom);if(cz>0&&cz!==1)return cz;if(cz===1&&!document.documentElement.hasAttribute('data-big'))return 1;var a=e.getBoundingClientRect().left,o=e.style.getPropertyValue('transform'),op=e.style.getPropertyPriority('transform');e.style.setProperty('transform','translate3d(100px,0,0)','important');var z=(e.getBoundingClientRect().left-a)/100;if(o)e.style.setProperty('transform',o,op);else e.style.removeProperty('transform');return z>.5&&z<3?z:1}
+function measure(){var w=d.getBoundingClientRect().width;W=w>40?w:Math.min(innerWidth*.86,340);zm=zoomOf(main);zd=zoomOf(d);kids=[].slice.call(d.children);others=[].slice.call(document.querySelectorAll('body>.appbar,body>.banner,body>.toast,body>#rPill,body>.scrim'))}
+function tf(e,x){e.style.setProperty('transform','translate3d('+x.toFixed(1)+'px,0,0)','important')}
+function apply(p){np=Math.max(0,Math.min(1,p));var nx=np*W;tf(d,(np-1)*W/zd);var ix=.7*W*(1-np)/zd;kids.forEach(function(k){tf(k,ix)});tf(main,nx/zm);tf(sc,nx);others.forEach(function(o){tf(o,nx)});tint.style.opacity=np.toFixed(3)}
+function flag(){d.setAttribute('data-v56',R.classList.contains('navanim')?'a':'p')}
+function clear(){[d,main,sc].concat(kids,others).forEach(function(e){e.style.removeProperty('transform')});tint.style.opacity='0'}
+function begin(cb){clearTimeout(timer);if(R.classList.contains('navpush')){cb&&cb();return}R.classList.remove('navanim');d.removeAttribute('data-v56');clear();measure();apply(0);R.classList.add('navpush');flag();
+  if(cb)requestAnimationFrame(function(){requestAnimationFrame(cb)})}
+function end(){if(isOpen()||dragging||np>0)return;R.classList.remove('navpush','navanim');d.removeAttribute('data-v56');clear()}
+function go(p){begin(function(){R.classList.add('navanim');flag();apply(p);clearTimeout(timer);if(p===0)timer=setTimeout(end,480)})}
 new MutationObserver(function(){if(dragging)return;go(isOpen()?1:0)}).observe(d,{attributes:true,attributeFilter:['class']});
-addEventListener('resize',function(){if(R.classList.contains('navpush')&&!dragging){measure();set(np)}});
-var mode=0,sx=0,sy=0,startP=0,lx=0,lt=0,vx=0;
+addEventListener('resize',function(){if(R.classList.contains('navpush')&&!dragging){R.classList.remove('navanim');flag();clear();measure();apply(np)}});
+var mode=0,sx=0,sy=0,startP=0,lx=0,lt=0,vx=0,raf=0,want=0;
 function busy(){return document.querySelector('.sheet.open,.egg:not([hidden]),.potpop:not([hidden]),.bigpop:not([hidden]),.langpop:not([hidden]),.party')}
 document.addEventListener('touchstart',function(e){mode=0;if(e.touches.length!==1)return;var t=e.touches[0];
   if(isOpen()){if(!(sc.contains(e.target)||d.contains(e.target)))return}else{if(t.clientX>18||busy())return}
   sx=lx=t.clientX;sy=t.clientY;lt=e.timeStamp;vx=0;startP=isOpen()?1:0;mode=1},{passive:true});
 document.addEventListener('touchmove',function(e){if(!mode)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(mode===1){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)||(startP===1&&dx>0&&np>=1&&d.contains(e.target)&&Math.abs(dx)<12)){mode=0;return}
-    mode=2;dragging=true;begin();R.classList.remove('navanim')}
+  if(mode===1){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)){mode=0;return}
+    mode=2;dragging=true;begin();R.classList.remove('navanim');flag()}
   if(e.cancelable)e.preventDefault();var dt=Math.max(1,e.timeStamp-lt);vx=vx*.4+((t.clientX-lx)/dt)*.6;lx=t.clientX;lt=e.timeStamp;
-  set(startP+dx/W)},{passive:false});
-function up(){if(mode!==2){mode=0;return}mode=0;dragging=false;var tgt=vx>.35?1:vx<-.35?0:(np>.5?1:0);
-  if(tgt===1){go(1);if(!isOpen())mb.click()}else{go(0);if(isOpen())sc.click()}}
+  want=startP+dx/W;if(!raf)raf=requestAnimationFrame(function(){raf=0;apply(want)})},{passive:false});
+function up(){if(mode!==2){mode=0;return}mode=0;dragging=false;if(raf){cancelAnimationFrame(raf);raf=0;apply(want)}var tgt=vx>.35?1:vx<-.35?0:(np>.5?1:0);
+  R.classList.add('navanim');flag();apply(tgt);if(tgt===1){if(!isOpen())mb.click()}else{timer=setTimeout(end,480);if(isOpen())sc.click()}}
 document.addEventListener('touchend',up,{passive:true});document.addEventListener('touchcancel',up,{passive:true});
 })();</script><script>
 /* v9.55: small motion details */
@@ -5919,7 +5928,7 @@ var hs=document.querySelector('.hhero .poster>svg');if(hs&&!hs.querySelector('.v
 /* meter: disc speed follows monthly kWh; LCD flashes on change */
 var sub=$('meterSub'),odo=$('odo'),R=document.documentElement;
 function spd(){if(!sub)return;var m=/每月\s*([\d,]+)/.exec(sub.textContent)||/([\d,]+)\s*kWh/i.exec(sub.textContent);var v=m?+m[1].replace(/,/g,''):300;
-  var t=Math.max(.45,Math.min(5,2.4*300/Math.max(30,v)));R.style.setProperty('--dspd',t.toFixed(2)+'s')}
+  var t=Math.max(.45,Math.min(5,2.4*300/Math.max(30,v)));var dk=$('disc');if(dk)dk.style.setProperty('--dspd',t.toFixed(2)+'s')}
 if(sub){spd();new MutationObserver(function(){spd();if(odo){odo.classList.remove('v55tick');void odo.offsetWidth;odo.classList.add('v55tick')}}).observe(sub,{childList:true,subtree:true,characterData:true})}
 /* segmented controls: sliding knob */
 function knob(g){if(g.offsetParent===null)return;var b=g.querySelector('.pill[aria-pressed="true"]'),k=g.querySelector('.v55knob');if(!k)return;
@@ -5932,8 +5941,11 @@ function all(){document.querySelectorAll('.pills.seg').forEach(setup)}
 all();addEventListener('hashchange',function(){setTimeout(function(){document.querySelectorAll('.pills.seg.v55seg').forEach(function(g){g.classList.add('v55still');knob(g);requestAnimationFrame(function(){g.classList.remove('v55still')})})},120)});
 /* result bars grow from their previous length instead of jumping */
 var mres=$('mres'),prev={};
-if(mres)new MutationObserver(function(){mres.querySelectorAll('.ezbar').forEach(function(e){var c=e.classList.contains('me')?'me':'avg',i=e.querySelector('i');if(!i||i.dataset.v55)return;i.dataset.v55=1;var to=i.style.width;var from=prev[c]||'6%';prev[c]=to;if(from===to)return;
-  i.style.transition='none';i.style.width=from;void i.offsetWidth;i.style.transition='';i.style.width=to})}).observe(mres,{childList:true});
+if(mres)new MutationObserver(function(){mres.querySelectorAll('.ezbar').forEach(function(e){var c=e.classList.contains('me')?'me':'avg',i=e.querySelector('i');if(!i||i.dataset.v55)return;i.dataset.v55=1;var to=parseFloat(i.style.width)||0,from=prev[c];prev[c]=to;if(!from||!to||Math.abs(from-to)<.5||!i.animate)return;
+  i.animate([{transform:'scaleX('+(from/to).toFixed(3)+')'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.3,1.2,.5,1)'})})}).observe(mres,{childList:true});
+/* pause looping animations while they are off screen */
+if('IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('v56off',!e.isIntersecting)})});
+  ['#s-top','.ibox .meter','#house'].forEach(function(q){var el=document.querySelector(q);if(el)po.observe(el)})}
 /* staircase grows when scrolled into view */
 var st=$('stairs');if(st&&'IntersectionObserver' in window){st.classList.add('v55wait');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){st.classList.remove('v55wait');st.classList.add('v55go');io.disconnect()}})},{threshold:.35});io.observe(st)}
 /* chapter stickers wiggle */
