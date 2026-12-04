@@ -2800,6 +2800,116 @@ html[data-big] .ptitle{max-width:100%}
 html[data-big] .ptitle .lang-en .tl1,html[data-big] .ptitle .lang-en .tl2{white-space:normal}
 @media (max-width:520px){html[data-big] .ptitle{font-size:clamp(26px,8.6vw,38px)!important}}
 html[data-big][lang^="en"] .pills.seg .pill{white-space:normal;line-height:1.2}
+
+/* ================= v9.54: push menu (the page slides over, like the Claude app) ================= */
+:root{--dw:min(86vw,340px);--navbg:color-mix(in srgb,var(--bg) 90%,#6b5a46);--np:0;--nx:0px;--zm:1;--nease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme="dark"]{--navbg:color-mix(in srgb,var(--bg) 72%,#000)}
+html #drawer{top:0!important;bottom:0!important;left:0!important;height:100%!important;max-height:none!important;width:var(--dw)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--navbg)!important;
+ padding-top:calc(14px + env(safe-area-inset-top,0px))!important;transform:translate3d(-100%,0,0)!important;visibility:hidden!important;transition:none!important}
+html.navpush #drawer{visibility:visible!important;transform:translate3d(calc((var(--np) - 1) * 30%),0,0)!important}
+html.navpush{overflow:hidden!important}
+html.navpush body>:is(.appbar,.banner,.toast,#rPill,.scrim){transform:translate3d(var(--nx),0,0)!important;will-change:transform}
+html.navpush body>main#main{transform:translate3d(calc(var(--nx) / var(--zm)),0,0)!important}
+html #dscrim{display:none!important}
+html.navpush #dscrim{display:block!important;visibility:visible!important;opacity:1!important;z-index:18!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(20,16,12,calc(var(--np) * .08))!important;
+ transform:translate3d(var(--nx),0,0)!important;border-radius:calc(var(--np) * 28px);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent),0 0 0 200vmax var(--navbg);touch-action:none;-webkit-tap-highlight-color:transparent}
+:root[data-theme="dark"].navpush #dscrim{background:rgba(0,0,0,calc(var(--np) * .18))!important}
+html.navpush #dscrim::before{content:"";position:absolute;left:6px;top:24%;width:4px;height:42px;border-radius:4px;background:var(--line);opacity:var(--np)}
+html.navpush #drawer{z-index:19!important}
+html.navpush #drawer{clip-path:inset(0 calc((1 - var(--np)) * 70%) 0 0)}
+html.navanim #drawer{transition:transform .44s var(--nease),clip-path .44s var(--nease)!important}
+html.navanim body>:is(.appbar,main,.banner,.toast,#rPill,.scrim),html.navanim #dscrim{transition:transform .44s var(--nease),opacity .44s var(--nease),border-radius .44s var(--nease),background-color .44s var(--nease)!important}
+
+/* ================= v9.55: detail pass — home layout + small motion ================= */
+/* hero: the illustration sits on a hand-drawn sun instead of floating on blank paper */
+.hhero .v55sun{fill:color-mix(in srgb,var(--volt) 34%,transparent)}
+.hhero .v55ring{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;opacity:.45;transform-origin:165px 122px;animation:v55spin 60s linear infinite}
+@keyframes v55spin{to{transform:rotate(360deg)}}
+:root[data-theme="dark"] .hhero .v55sun{fill:color-mix(in srgb,var(--volt) 14%,transparent)}
+:root[data-theme="dark"] .hhero .v55ring{stroke:#CDBFA8}
+/* four-step route: the dashed line is a coloured current that flows ① → ④ */
+.route .mline::before{border-top:0!important;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4));
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 16px);
+  -webkit-mask-size:32px 100%;mask-size:32px 100%;animation:v55flow 1.6s linear infinite;opacity:.8}
+@keyframes v55flow{to{-webkit-mask-position:32px 0;mask-position:32px 0}}
+.route .mline button>span{font-size:13px!important;font-weight:800}
+.route .mline button .mic{transition:transform .25s var(--spring,cubic-bezier(.3,1.5,.5,1))}
+.route .mline button:active .mic{transform:scale(.9) rotate(-4deg)}
+@media (hover:hover){.route .mline button:hover .mic{transform:translateY(-3px) rotate(-3deg)}}
+/* who-has-the-bill cards: the icon pops when chosen */
+.pwbtns button .pwi{transition:transform .2s}
+.pwbtns button:is([aria-pressed="true"],.on) .pwi{animation:v55pop .45s var(--spring,cubic-bezier(.3,1.5,.5,1))}
+@keyframes v55pop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+/* help link under ①: one tidy block instead of a centred line that breaks mid-word */
+.billhelp{text-align:left!important;word-break:keep-all;line-height:1.45}
+/* ① meter: looks like a real electricity meter (screws, LCD glow, spinning disc window) */
+.ibox .meter{position:relative;border:2px solid var(--ink)!important;border-radius:22px 20px 23px 19px/20px 23px 19px 22px!important;
+  box-shadow:3px 3px 0 var(--ink-soft)!important;padding:18px 18px 14px!important;
+  background:
+   radial-gradient(circle at 13px 13px,#B7AB97 0 3px,#8E8270 3.2px 3.8px,transparent 4.2px),
+   radial-gradient(circle at calc(100% - 13px) 13px,#B7AB97 0 3px,#8E8270 3.2px 3.8px,transparent 4.2px),
+   radial-gradient(circle at 13px calc(100% - 13px),#B7AB97 0 3px,#8E8270 3.2px 3.8px,transparent 4.2px),
+   radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#B7AB97 0 3px,#8E8270 3.2px 3.8px,transparent 4.2px),
+   linear-gradient(#FBF7EF,#EFE8DA)!important}
+.ibox .meter .brand{letter-spacing:.08em;font-weight:700}
+.ibox .meter .odo{position:relative;border-radius:10px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 0 0 3px #CFC5B3;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px),#26221E!important;text-shadow:0 0 10px color-mix(in srgb,var(--volt) 55%,transparent)}
+.ibox .meter .odo .u{color:#BDB39F}
+.ibox .meter .odo.v55tick{animation:v55lcd .35s ease-out}
+@keyframes v55lcd{0%{filter:brightness(1.5)}100%{filter:none}}
+#disc{transform:none!important;width:132px!important;height:16px!important;border-radius:8px!important;margin:14px auto 6px!important;overflow:hidden;position:relative;
+  background:linear-gradient(#BFB4A2,#F4EFE6 45%,#D9D0C0 60%,#A99E8B)!important;box-shadow:inset 0 0 0 1.5px var(--ink),0 1px 0 #fff}
+#disc::after{content:""!important;position:absolute!important;inset:2px auto 2px 0!important;width:14px!important;border-radius:3px!important;
+  background:linear-gradient(90deg,transparent,var(--hot,#C8504A) 30% 70%,transparent)!important;animation:v55disc var(--dspd,2.4s) linear infinite}
+@keyframes v55disc{from{transform:translateX(-18px)}to{transform:translateX(136px)}}
+.ibox .meter{display:flex!important;flex-direction:column;align-items:center}.ibox .meter>*{align-self:stretch}.ibox .meter #disc{align-self:center;order:2}.ibox .meter .sub{order:4}
+.ibox .meter::after{content:"用越多，轉越快";order:3;display:block;font-size:11px;color:#8A7F6E;margin:-2px 0 8px}
+:root[data-theme="dark"] .ibox .meter{background:
+   radial-gradient(circle at 13px 13px,#6B6255 0 3.8px,transparent 4.2px),radial-gradient(circle at calc(100% - 13px) 13px,#6B6255 0 3.8px,transparent 4.2px),
+   radial-gradient(circle at 13px calc(100% - 13px),#6B6255 0 3.8px,transparent 4.2px),radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#6B6255 0 3.8px,transparent 4.2px),
+   linear-gradient(#2B2723,#221F1B)!important;border-color:#5A5248!important}
+:root[data-theme="dark"] #disc{background:linear-gradient(#5E564B,#8F8676 45%,#6E665A 60%,#4A433A)!important;box-shadow:inset 0 0 0 1.5px #1a1714}
+:root[data-theme="dark"] .ibox .meter .odo{box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 0 0 3px #3C362F}
+:root[data-theme="dark"] .ibox .meter::after{color:#A99F8F}
+/* slider thumb squashes while dragging */
+#range:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
+#range::-webkit-slider-thumb{transition:transform .15s}
+#range:active::-moz-range-thumb{transform:scale(1.18,.9)}
+/* segmented choices: one paper knob slides to the chosen option */
+.pills.seg.v55seg{position:relative;isolation:isolate}
+.pills.seg.v55seg .pill{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .25s}
+.pills.seg.v55seg .v55knob{position:absolute;z-index:0;top:0;left:0;height:0;width:0;border-radius:999px;background:var(--elev);
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 3px 10px -4px rgba(0,0,0,.28);transition:transform .38s cubic-bezier(.3,1.3,.5,1),width .38s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.pills.seg.v55seg.v55still .v55knob{transition:none}
+:root[data-theme="dark"] .pills.seg.v55seg .v55knob{background:#3A352F}
+/* result: one sheet with dashed tear lines instead of three heavy boxes */
+#mres{gap:0!important}
+#mres>.ezbig{margin-bottom:12px}
+#mres>.mnote{margin-top:12px}
+#mres>.ezcard{margin:0!important;box-shadow:none!important;border-radius:0!important;border-top-width:0!important;border-bottom-width:0!important;position:relative;padding:14px 16px!important}
+#mres>.ezcard+.ezcard::before{content:"";position:absolute;left:14px;right:14px;top:0;border-top:2px dashed var(--line)}
+#mres>.ezbig+.ezcard{border-top-width:2px!important;border-radius:22px 20px 0 0/20px 23px 0 0!important}
+#mres>.ezcard:nth-last-child(2){border-bottom-width:2px!important;border-radius:0 0 23px 19px/0 0 19px 22px!important;box-shadow:4px 4px 0 var(--ink-soft)!important}
+#mres>.ezcard:nth-last-child(2)~.ezcard{margin-top:12px!important}
+#mres .ezcard h2{font-size:14px!important;color:var(--soft);font-weight:700}
+#mres .ezmon{min-width:0!important;padding:8px 10px!important;gap:8px!important}
+#mres .ezmon svg{width:42px!important;height:42px!important;transition:transform .3s}
+#mres .ezmon b{white-space:nowrap;font-size:17px!important}
+#mres .ezmon:active svg{transform:rotate(-8deg) scale(1.08)}
+#mres .ezbar i{transition:width .55s cubic-bezier(.3,1.2,.5,1)!important}
+/* ① electricity-price staircase grows step by step when it comes into view */
+#stairs.v55wait .st{transform:scaleY(.04);transform-origin:bottom}
+#stairs.v55go .st{transform-origin:bottom;animation:v55grow .55s cubic-bezier(.3,1.3,.5,1) both}
+#stairs.v55go .st:nth-child(2){animation-delay:.07s}#stairs.v55go .st:nth-child(3){animation-delay:.14s}#stairs.v55go .st:nth-child(4){animation-delay:.21s}#stairs.v55go .st:nth-child(5){animation-delay:.28s}#stairs.v55go .st:nth-child(6){animation-delay:.35s}
+@keyframes v55grow{from{transform:scaleY(.04)}to{transform:none}}
+/* chapter stickers wiggle when tapped */
+.chh .qstick svg{transition:transform .2s}
+.chh .qstick.v55wig svg{animation:v55wig .6s ease-in-out}
+@keyframes v55wig{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.1)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}}
 </style>
 </head>
 <body>
@@ -4441,7 +4551,7 @@ var Basics={bind:function(){$('v-basics').addEventListener('click',function(e){v
     var g=e.target.closest&&e.target.closest('[data-bgo]');if(g)Guide.jump(g.dataset.bgo,g.dataset.bto||null)})}};
 
 /* ===== v9.10 feedback ===== */
-var SITE_VER='9.53 (dah-v74)';
+var SITE_VER='9.55 (dah-v76)';
 /* Google Form: paste the form's "get pre-filled link" here, with these exact sample answers:
    type=TYPE  page=PAGE  text=TEXT  contact=CONTACT  device=DEVICE   (leave empty to hide the button) */
 var FB_FORM='';
@@ -5774,5 +5884,59 @@ function lbl(){if(N)N.textContent=(document.documentElement.lang||'').indexOf('e
 function set(o){l.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');w.querySelectorAll('a').forEach(function(a){a.tabIndex=o?0:-1})}
 function sync(){var h=(location.hash||'').slice(1).split('/')[0];set(!!(h&&w.querySelector('a[href="#'+h+'"]')));lbl()}
 t.addEventListener('click',function(){set(!l.classList.contains('open'))});
-addEventListener('hashchange',sync);sync();setTimeout(lbl,800)})();</script></body>
+addEventListener('hashchange',sync);sync();setTimeout(lbl,800)})();</script><script>
+/* v9.54: push menu — the drawer and the page move together; swipe to open (left edge) or close */
+(function(){var d=document.getElementById('drawer'),sc=document.getElementById('dscrim'),mb=document.getElementById('menuBtn'),R=document.documentElement,main=document.getElementById('main');
+if(!d||!sc||!mb||!main)return;
+var np=0,W=300,timer=0,dragging=false;
+function isOpen(){return d.classList.contains('open')}
+function measure(){R.classList.remove('navanim');var w=d.getBoundingClientRect().width;W=w>40?w:Math.min(innerWidth*.86,340);if(!R.classList.contains('navpush')){var a=main.getBoundingClientRect().left;main.style.transform='translate3d(100px,0,0)';var z=(main.getBoundingClientRect().left-a)/100;main.style.transform='';R.style.setProperty('--zm',z>.5&&z<3?z.toFixed(4):1)}}
+function set(p){np=Math.max(0,Math.min(1,p));R.style.setProperty('--np',np.toFixed(4));R.style.setProperty('--nx',(np*W).toFixed(1)+'px')}
+function begin(){clearTimeout(timer);if(!R.classList.contains('navpush')){measure();set(0);R.classList.add('navpush');measure();set(0);void d.offsetWidth}}
+function end(){if(isOpen()||dragging||np>0)return;R.classList.remove('navpush','navanim');R.style.removeProperty('--nx');R.style.removeProperty('--np')}
+function go(p){begin();R.classList.add('navanim');void d.offsetWidth;set(p);clearTimeout(timer);if(p===0)timer=setTimeout(end,480)}
+new MutationObserver(function(){if(dragging)return;go(isOpen()?1:0)}).observe(d,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',function(){if(R.classList.contains('navpush')&&!dragging){measure();set(np)}});
+var mode=0,sx=0,sy=0,startP=0,lx=0,lt=0,vx=0;
+function busy(){return document.querySelector('.sheet.open,.egg:not([hidden]),.potpop:not([hidden]),.bigpop:not([hidden]),.langpop:not([hidden]),.party')}
+document.addEventListener('touchstart',function(e){mode=0;if(e.touches.length!==1)return;var t=e.touches[0];
+  if(isOpen()){if(!(sc.contains(e.target)||d.contains(e.target)))return}else{if(t.clientX>18||busy())return}
+  sx=lx=t.clientX;sy=t.clientY;lt=e.timeStamp;vx=0;startP=isOpen()?1:0;mode=1},{passive:true});
+document.addEventListener('touchmove',function(e){if(!mode)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(mode===1){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)||(startP===1&&dx>0&&np>=1&&d.contains(e.target)&&Math.abs(dx)<12)){mode=0;return}
+    mode=2;dragging=true;begin();R.classList.remove('navanim')}
+  if(e.cancelable)e.preventDefault();var dt=Math.max(1,e.timeStamp-lt);vx=vx*.4+((t.clientX-lx)/dt)*.6;lx=t.clientX;lt=e.timeStamp;
+  set(startP+dx/W)},{passive:false});
+function up(){if(mode!==2){mode=0;return}mode=0;dragging=false;var tgt=vx>.35?1:vx<-.35?0:(np>.5?1:0);
+  if(tgt===1){go(1);if(!isOpen())mb.click()}else{go(0);if(isOpen())sc.click()}}
+document.addEventListener('touchend',up,{passive:true});document.addEventListener('touchcancel',up,{passive:true});
+})();</script><script>
+/* v9.55: small motion details */
+(function(){
+function $(i){return document.getElementById(i)}
+/* hero: hand-drawn sun behind the monsters */
+var hs=document.querySelector('.hhero .poster>svg');if(hs&&!hs.querySelector('.v55sun')){var NS='http://www.w3.org/2000/svg',c1=document.createElementNS(NS,'circle'),c2=document.createElementNS(NS,'circle');c1.setAttribute('class','v55sun');c1.setAttribute('cx','165');c1.setAttribute('cy','122');c1.setAttribute('r','98');c2.setAttribute('class','v55ring');c2.setAttribute('cx','165');c2.setAttribute('cy','122');c2.setAttribute('r','110');hs.insertBefore(c2,hs.firstChild);hs.insertBefore(c1,hs.firstChild)}
+/* meter: disc speed follows monthly kWh; LCD flashes on change */
+var sub=$('meterSub'),odo=$('odo'),R=document.documentElement;
+function spd(){if(!sub)return;var m=/每月\s*([\d,]+)/.exec(sub.textContent)||/([\d,]+)\s*kWh/i.exec(sub.textContent);var v=m?+m[1].replace(/,/g,''):300;
+  var t=Math.max(.45,Math.min(5,2.4*300/Math.max(30,v)));R.style.setProperty('--dspd',t.toFixed(2)+'s')}
+if(sub){spd();new MutationObserver(function(){spd();if(odo){odo.classList.remove('v55tick');void odo.offsetWidth;odo.classList.add('v55tick')}}).observe(sub,{childList:true,subtree:true,characterData:true})}
+/* segmented controls: sliding knob */
+function knob(g){if(g.offsetParent===null)return;var b=g.querySelector('.pill[aria-pressed="true"]'),k=g.querySelector('.v55knob');if(!k)return;
+  if(!b){k.style.width='0px';return}k.style.height=b.offsetHeight+'px';k.style.top=b.offsetTop+'px';k.style.width=b.offsetWidth+'px';k.style.transform='translateX('+b.offsetLeft+'px)'}
+function setup(g){if(g.classList.contains('v55seg'))return;var k=document.createElement('span');k.className='v55knob';k.setAttribute('aria-hidden','true');g.insertBefore(k,g.firstChild);g.classList.add('v55seg','v55still');knob(g);
+  requestAnimationFrame(function(){g.classList.remove('v55still')});
+  new MutationObserver(function(){knob(g)}).observe(g,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+  if('ResizeObserver' in window)new ResizeObserver(function(){g.classList.add('v55still');knob(g);requestAnimationFrame(function(){g.classList.remove('v55still')})}).observe(g)}
+function all(){document.querySelectorAll('.pills.seg').forEach(setup)}
+all();addEventListener('hashchange',function(){setTimeout(function(){document.querySelectorAll('.pills.seg.v55seg').forEach(function(g){g.classList.add('v55still');knob(g);requestAnimationFrame(function(){g.classList.remove('v55still')})})},120)});
+/* result bars grow from their previous length instead of jumping */
+var mres=$('mres'),prev={};
+if(mres)new MutationObserver(function(){mres.querySelectorAll('.ezbar').forEach(function(e){var c=e.classList.contains('me')?'me':'avg',i=e.querySelector('i');if(!i||i.dataset.v55)return;i.dataset.v55=1;var to=i.style.width;var from=prev[c]||'6%';prev[c]=to;if(from===to)return;
+  i.style.transition='none';i.style.width=from;void i.offsetWidth;i.style.transition='';i.style.width=to})}).observe(mres,{childList:true});
+/* staircase grows when scrolled into view */
+var st=$('stairs');if(st&&'IntersectionObserver' in window){st.classList.add('v55wait');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){st.classList.remove('v55wait');st.classList.add('v55go');io.disconnect()}})},{threshold:.35});io.observe(st)}
+/* chapter stickers wiggle */
+document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('.chh .qstick');if(!q)return;q.classList.remove('v55wig');void q.offsetWidth;q.classList.add('v55wig')});
+})();</script></body>
 </html>
